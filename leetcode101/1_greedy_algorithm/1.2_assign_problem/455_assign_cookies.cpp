@@ -23,23 +23,27 @@
 #include <vector>
 #include <algorithm>
 
-int findContentChildren(std::vector<int> &children, std::vector<int> &cookies) {
-    std::sort(children.begin(), children.end()); // 排序默认是从小到大
-    std::sort(cookies.begin(), cookies.end());
-    int child_i = 0, cookie_i = 0;
-    int n_children = children.size(), n_cookies = cookies.size();
-    while (child_i < n_children && cookie_i < n_cookies) {
-        if (children[child_i] <= cookies[cookie_i])
-            ++child_i;
-        ++cookie_i;
+class Solution {
+public:
+    int findContentChildren(std::vector<int> &children, std::vector<int> &cookies) {
+        std::sort(children.begin(), children.end()); // 排序默认是从小到大
+        std::sort(cookies.begin(), cookies.end());
+        int child_i = 0, cookie_i = 0;
+        int n_children = children.size(), n_cookies = cookies.size();
+        while (child_i < n_children && cookie_i < n_cookies) {
+            if (children[child_i] <= cookies[cookie_i])
+                ++child_i;
+            ++cookie_i;
+        }
+        return child_i;
     }
-    return child_i;
-}
+};
 
 int main() {
+    Solution sol;
     std::vector<int> ivec1{1, 4, 3};
     std::vector<int> ivec2{1, 3, 2, 3};
-    std::cout << findContentChildren(ivec1, ivec2) << std::endl;
+    std::cout << sol.findContentChildren(ivec1, ivec2) << std::endl; // 2(1, 3)
 
     return 0;
 }

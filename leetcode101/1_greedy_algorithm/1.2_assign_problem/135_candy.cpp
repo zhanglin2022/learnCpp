@@ -18,28 +18,31 @@
  * 在样例中，我们初始化糖果分配为 [1,1,1]，第一次遍历更新后的结果为 [1,1,2]，第二次遍历更新后的结果为 [2,1,2]。
  */
 
- #include <iostream>
- #include <vector>
- #include <algorithm>
- #include <numeric>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
 
- int candy(std::vector<int> &ratings) {
-    int n = ratings.size();
-    std::vector<int> candies(n, 1);
-    for (int i = 1; i != n; ++i) {
-        if (ratings[i] > ratings[i-1])
-            candies[i] = candies[i-1] + 1;
+class Solution {
+public:
+    int candy(std::vector<int> &ratings) {
+        int n = ratings.size();
+        std::vector<int> candies(n, 1);
+        for (int i = 1; i != n; ++i) {
+            if (ratings[i] > ratings[i-1])
+                candies[i] = candies[i-1] + 1;
+        }
+        for (int i = n - 1; i != 0; --i) {
+            if (ratings[i-1] > ratings[i])
+                candies[i-1] = std::max(candies[i-1], candies[i] + 1);
+        }
+        return std::accumulate(candies.begin(), candies.end(), 0);
     }
-    for (int i = n - 1; i != 0; --i) {
-        if (ratings[i-1] > ratings[i])
-            candies[i-1] = std::max(candies[i-1], candies[i] + 1);
-    }
-    return std::accumulate(candies.begin(), candies.end(), 0);
- }
-
- int main() {
-    std::vector<int> ivec{1, 0, 2, 1, 0};
-    std::cout << candy(ivec) << std::endl;
-    return 0;
- }
+};
  
+int main() {
+    Solution sol;
+    std::vector<int> ivec{1, 0, 2, 1, 0}; 
+    std::cout << sol.candy(ivec) << std::endl; // 2 + 1 + 3 + 2 + 1 = 9
+    return 0;
+}
