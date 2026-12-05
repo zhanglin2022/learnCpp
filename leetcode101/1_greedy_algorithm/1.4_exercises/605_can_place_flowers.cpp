@@ -32,6 +32,6 @@ bool canPlaceFlowers(std::vector<int>& flowerbed, int n) {
 
 int main() {
     std::vector vec{1, 0, 0, 0, 0, 1};
-    std::cout << (canPlaceFlowers(vec, 2) ? "true" : "false") << std::endl;
+    std::cout << (canPlaceFlowers(vec, 2) ? "true" : "false") << std::endl; // false(flowerbed[2] = 1)
     return 0;
 }
