@@ -15,23 +15,27 @@
 #include <iostream>
 #include <vector>
 
-bool canPlaceFlowers(std::vector<int>& flowerbed, int n) {
-    int len = flowerbed.size();
-    for (int i = 0; i != len && n > 0; ++i) {
-        if (flowerbed[i] == 0) {
-            bool leftEmpty = (i == 0) || (flowerbed[i - 1] == 0);
-            bool rightEmpty = (i == len - 1) || (flowerbed[i + 1] == 0);
-            if (leftEmpty && rightEmpty) {
-                flowerbed[i] = 1;
-                --n;
+class Solution {
+public:
+    bool canPlaceFlowers(std::vector<int>& flowerbed, int n) {
+        int len = flowerbed.size();
+        for (int i = 0; i != len && n > 0; ++i) {
+            if (flowerbed[i] == 0) {
+                bool leftEmpty = (i == 0) || (flowerbed[i - 1] == 0);
+                bool rightEmpty = (i == len - 1) || (flowerbed[i + 1] == 0);
+                if (leftEmpty && rightEmpty) {
+                    flowerbed[i] = 1;
+                    --n;
+                }
             }
         }
+        return n <= 0;
     }
-    return n <= 0;
-}
+};
 
 int main() {
+    Solution sol;
     std::vector vec{1, 0, 0, 0, 0, 1};
-    std::cout << (canPlaceFlowers(vec, 2) ? "true" : "false") << std::endl; // false(flowerbed[2] = 1)
+    std::cout << (sol.canPlaceFlowers(vec, 2) ? "true" : "false") << std::endl; // false(flowerbed[2] = 1)
     return 0;
 }
