@@ -42,6 +42,6 @@ public:
 int main() {
     Solution sol;
     std::vector<std::vector<int>> vec{{10, 16}, {2, 8}, {1, 6}, {7, 12}};
-    std::cout << sol.findMinArrowShots(vec) << std::endl;
+    std::cout << sol.findMinArrowShots(vec) << std::endl; // 2(x1 = 6, x2 = 12)
     return 0;
 }
