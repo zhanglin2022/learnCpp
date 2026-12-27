@@ -30,4 +30,30 @@
  * 先处理高个子，后面插入的矮个子不会影响高个子的 `k` 值。
  */
 
+#include <iostream>
+#include <vector>
+#include <algorithm>
 
+class Solution {
+public:
+    std::vector<std::vector<int>> reconstructQueue(std::vector<std::vector<int>>& people) {
+        std::vector<std::vector<int>> ans;
+        std::sort(people.begin(), people.end(), [](std::vector<int> &a, std::vector<int> &b) {
+            if (a[0] == b[0]) return a[1] < b[1];
+            return a[0] > b[0];
+        });
+        for (const auto &p : people)
+            ans.insert(ans.begin() + p[1], p);
+        return ans;
+    }
+};
+
+int main() {
+    std::vector<std::vector<int>> people{{7, 0}, {4, 4}, {7, 1}, {5, 0}, {6, 1}, {5, 2}};
+    Solution sol;
+    std::vector<std::vector<int>> vec = sol.reconstructQueue(people);
+    for (const auto &i : vec)
+        std::cout << "[" << i[0] << ", " << i[1] << "] ";
+    std::cout << std::endl;
+    return 0;
+}
