@@ -22,3 +22,12 @@
  * 如果下降次数超过 1 次，返回 `false`。
  */
 
+#include <iostream>
+
+class Solution {
+public:
+
+};
+
+int main() {
+}
