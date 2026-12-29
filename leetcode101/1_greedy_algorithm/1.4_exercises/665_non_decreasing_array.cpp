@@ -23,11 +23,33 @@
  */
 
 #include <iostream>
+#include <vector>
 
 class Solution {
 public:
-
+    bool checkPossibility(std::vector<int>& nums) {
+        int cnt = 0;
+        for (int i = 1; i != nums.size() ; ++i) {
+            if (nums[i-1] > nums[i]) {
+                ++cnt;
+                if (cnt > 1)
+                    return false;
+                if (i >= 2 && nums[i-2] > nums[i]) {
+                    nums[i] = nums[i-1];
+                } else {
+                    nums[i-1] = nums[i];
+                }
+            }
+        }
+        return true;
+    }
 };
 
 int main() {
+    std::vector<int> ivec1 = {4, 2, 1};
+    std::vector<int> ivec2 = {1, 3, 4, 2};
+    Solution sol;
+    std::cout << sol.checkPossibility(ivec1) << ", "
+              << sol.checkPossibility(ivec2) << std::endl; // 0, 1 (false, true)
+    return 0;
 }
